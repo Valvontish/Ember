@@ -22,7 +22,6 @@ Set Path of Exile 2 to **Windowed Fullscreen** so Ember can show over the game.
 | Key | Does |
 |---|---|
 | Ctrl+C on an item | Price check (popup next to the cursor) |
-| Ctrl+Alt+C on an item | Same, plus mod tiers for a fuller breakdown |
 | Alt+D | Show the last check again |
 | Alt+S | Stash value window |
 | Esc | Close the popup |
