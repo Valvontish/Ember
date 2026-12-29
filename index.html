@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ember: Path of Exile 2 Price Checker</title>
+  <meta name="description" content="A price-check overlay for Path of Exile 2. Hover an item, press Ctrl+C, and see what it's worth and why." />
+  <link rel="icon" href="assets/favicon.png" />
+  <style>
+    :root {
+      --bg: #161618; --panel: #1f1f22; --line: #34343a; --divider: #26262a;
+      --text: #ececec; --muted: #9a9aa0;
+      --grad: linear-gradient(90deg, #5b5bd6, #a1a1ab);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body { margin: 0; color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+    a { color: inherit; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    header { text-align: center; padding: 88px 0 56px; }
+    .logo { height: 96px; display: block; margin: 0 auto 20px; }
+    h1 { display: inline-block; margin: 0; font-size: 56px; line-height: 1.1; font-weight: 700;
+         background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .tagline { margin: 10px 0 0; color: var(--muted); font-size: 18px; }
+    .lead { margin: 22px auto 0; max-width: 520px; font-size: 17px; }
+    .cta { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .btn { display: inline-block; padding: 12px 34px; border-radius: 10px; background: var(--grad); color: #fff; font-weight: 600; text-decoration: none; }
+    .btn:hover { filter: brightness(1.08); }
+    .meta { font-size: 13px; color: var(--muted); }
+    .meta a { color: var(--muted); }
+
+    section { padding: 40px 0; border-top: 1px solid var(--divider); }
+    h2 { margin: 0 0 18px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .features li { padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 15px; color: var(--muted); }
+    .features b { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+
+    ol { margin: 0; padding-left: 20px; }
+    ol li + li { margin-top: 6px; }
+    .note { margin: 16px 0 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 15px; color: var(--muted); }
+    .note b { color: var(--text); }
+
+    .keys { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+    .key-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; font-size: 15px; }
+    .key-row + .key-row { border-top: 1px solid var(--divider); }
+    .key-row span { color: var(--muted); }
+    kbd { font: 600 13px "Segoe UI", system-ui, sans-serif; padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; background: #1a1a1d; color: var(--text); white-space: nowrap; }
+
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+
+    footer { padding: 36px 0 56px; border-top: 1px solid var(--divider); text-align: center; font-size: 13px; color: var(--muted); }
+    .credit { font-weight: 500; background: linear-gradient(90deg, #7c7cae, #a6a6ae); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: none; }
+    footer p + p { margin-top: 8px; }
+
+    @media (max-width: 600px) {
+      header { padding: 56px 0 40px; }
+      h1 { font-size: 44px; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="logo" src="assets/logo.png" alt="Ember logo" />
+      <h1>Ember</h1>
+      <p class="tagline">Path of Exile 2 Price Checker</p>
+      <p class="lead">A price-check overlay for Path of Exile 2. Hover an item, press Ctrl+C, and see what it's worth and why.</p>
+      <div class="cta">
+        <a class="btn" id="download" href="https://github.com/Valvontish/Ember/releases/latest">Download for Windows</a>
+        <span class="meta" id="meta"><a href="https://github.com/Valvontish/Ember/releases">All releases</a></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Features</h2>
+      <ul class="features">
+        <li><b>Instant prices</b>Currency, runes, essences, omens, soul cores, uncut gems and more.</li>
+        <li><b>Uniques, rares and gems</b>Priced from the official trade site, without tripping its rate limits.</li>
+        <li><b>Why this price</b>A breakdown of what's pushing the price up or down.</li>
+        <li><b>What makes it valuable</b>Every mod scored by tier, roll and demand, plus a Deep check that measures what each mod is worth.</li>
+        <li><b>Stash value</b>A running total of everything you've checked.</li>
+        <li><b>Status badge</b>Bottom-right corner, showing the version, online status and what Ember is fetching.</li>
+        <li><b>Auto-update</b>Checks for new versions when it opens and updates in one click.</li>
+        <li><b>Settings</b>Saved automatically, and opened from the tray or the cog on the status badge.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Install</h2>
+      <ol>
+        <li>Download <b>Ember-Setup-x.y.z.exe</b> from the <a href="https://github.com/Valvontish/Ember/releases/latest">latest release</a>.</li>
+        <li>Run it. Ember installs and opens on its own.</li>
+      </ol>
+      <p class="note">Windows may show <b>"Windows protected your PC"</b> the first time, because Ember isn't code-signed. Click <b>More info → Run anyway</b>. Updates after that install without the warning.</p>
+      <p class="note">Set Path of Exile 2 to <b>Windowed Fullscreen</b> so Ember can show over the game.</p>
+    </section>
+
+    <section>
+      <h2>Keys</h2>
+      <div class="keys">
+        <div class="key-row"><span>Price check (popup next to the cursor)</span><kbd>Ctrl + C</kbd></div>
+        <div class="key-row"><span>Show the last check again</span><kbd>Alt + D</kbd></div>
+        <div class="key-row"><span>Stash value window</span><kbd>Alt + S</kbd></div>
+        <div class="key-row"><span>Close the popup</span><kbd>Esc</kbd></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Safe by design</h2>
+      <p class="muted">Ember runs in its own window on top of the game. It only reads the item text the game copies when you press Ctrl+C. It never reads game memory, never touches game files, never sends input to the game, and never asks for your login.</p>
+    </section>
+
+    <footer>
+      <p><a class="credit" href="https://github.com/Valvontish">crafted by valvontish</a></p>
+      <p>Ember is not affiliated with or endorsed by Grinding Gear Games.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Point the Download button straight at the newest installer, with its version and size.
+    fetch('https://api.github.com/repos/Valvontish/Ember/releases/latest')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel) return;
+        const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
+        if (!exe) return;
+        const btn = document.getElementById('download');
+        btn.href = exe.browser_download_url;
+        btn.textContent = 'Download Ember ' + rel.tag_name;
+        document.getElementById('meta').innerHTML =
+          'Windows · ' + (exe.size / 1048576).toFixed(0) + ' MB · <a href="https://github.com/Valvontish/Ember/releases">All releases</a>';
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
